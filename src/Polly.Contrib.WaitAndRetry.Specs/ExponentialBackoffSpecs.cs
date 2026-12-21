@@ -108,6 +108,14 @@ namespace Polly.Contrib.WaitAndRetry.Specs
         }
 
         [Fact]
+        public void Backoff_WithCustomFactor_MultipliesEachDelayAfterTheFirst()
+        {
+            var delays = Backoff.ExponentialBackoff(TimeSpan.FromMilliseconds(100), retryCount: 5, factor: 4);
+
+            delays.Select(delay => delay.TotalMilliseconds).Should().Equal(100, 400, 1600, 6400, 25600);
+        }
+
+        [Fact]
         public void Backoff_ResultIsCorrect()
         {
             // Arrange
