@@ -7,11 +7,12 @@ namespace Polly.Contrib.WaitAndRetry
     {
         /// <summary>
         /// Generates sleep durations in an exponential manner.
-        /// The formula used is: Duration = <paramref name="initialDelay"/> x 2^iteration.
-        /// For example: 100ms, 200ms, 400ms, 800ms, ...
+        /// Starting with <paramref name="initialDelay"/>, each successive non-immediate delay
+        /// is the previous delay multiplied by <paramref name="factor"/>.
+        /// For example, the default factor of 2 gives 100ms, 200ms, 400ms, 800ms, ...
         /// </summary>
         /// <param name="initialDelay">The duration value for the wait before the first retry.</param>
-        /// <param name="factor">The exponent to multiply each subsequent duration by.</param>
+        /// <param name="factor">The growth multiplier for successive delays. Must be at least 1.</param>
         /// <param name="retryCount">The maximum number of retries to use, in addition to the original call.</param>
         /// <param name="fastFirst">Whether the first retry will be immediate or not.</param>
         public static IEnumerable<TimeSpan> ExponentialBackoff(TimeSpan initialDelay, int retryCount, double factor = 2.0, bool fastFirst = false)

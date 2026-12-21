@@ -66,7 +66,7 @@ Note, the linear factor must be greater than or equal to zero. A factor of zero 
 
 ## Wait and Retry with Exponential Back-off
 
-We can also specify an exponential back-off where the delay duration is `initialDelay x 2^iteration`. Because of the exponential nature, this is best used with a low starting delay or in out-of-band communication, such as a service worker polling for information from a remote endpoint. Due to the potential for rapidly increasing times, care should be taken if an exponential retry is used in the code path for servicing a user request.
+With exponential back-off, the first delay is `initialDelay` and each subsequent delay is multiplied by `factor`. By default, the delay doubles on each retry. Because of the exponential nature, this is best used with a low starting delay or in out-of-band communication, such as a service worker polling for information from a remote endpoint. Due to the potential for rapidly increasing times, care should be taken if an exponential retry is used in the code path for servicing a user request.
 
     var delay = Backoff.ExponentialBackoff(TimeSpan.FromMilliseconds(100), retryCount: 5);
 
@@ -76,11 +76,11 @@ We can also specify an exponential back-off where the delay duration is `initial
 
 This will create an exponentially increasing retry delay of 100, 200, 400, 800, 1600ms.
 
-The default exponential growth factor is 2.0. However, can can provide our own.
+We can change the growth factor from its default of 2 to 4.
 
     var delay = Backoff.ExponentialBackoff(TimeSpan.FromMilliseconds(100), retryCount: 5, factor: 4);
 
-The upper for this retry with a growth factor of four is 25,600ms. Care and a calculator should be used when changing the factor.
+The five delays are 100, 400, 1,600, 6,400 and 25,600 ms. The first retry uses the initial delay, so the fifth delay is `100 ms × 4^4 = 25,600 ms`.
 
 Note, the growth factor must be greater than or equal to one. A factor of one will return equivalent retry delays to the `ConstantBackoff` helper. 
 
