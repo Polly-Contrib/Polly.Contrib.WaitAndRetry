@@ -16,8 +16,9 @@ var configuration = Argument<string>("configuration", "Release");
 // EXTERNAL NUGET LIBRARIES
 //////////////////////////////////////////////////////////////////////
 
-#addin "Cake.FileHelpers"
-#addin nuget:?package=Cake.Yaml
+// Keep the addins compatible with Cake 0.25.0 in build.ps1 and .NET Framework.
+#addin nuget:?package=Cake.FileHelpers&version=3.4.0
+#addin nuget:?package=Cake.Yaml&version=3.0.0
 #addin nuget:?package=YamlDotNet&version=5.2.1
 
 ///////////////////////////////////////////////////////////////////////////////
